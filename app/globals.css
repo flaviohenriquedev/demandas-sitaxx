@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@plugin "daisyui" {
+    themes: sittax --default, sittax-dark --prefersdark;
+}
+
+@plugin "daisyui/theme" {
+    name: "sittax";
+    default: true;
+    prefersdark: false;
+    color-scheme: light;
+
+    --color-primary: #f26b37;
+    --color-primary-content: #ffffff;
+    --color-secondary: #334155;
+    --color-secondary-content: #ffffff;
+    --color-accent: #fb923c;
+    --color-accent-content: #1c1917;
+    --color-neutral: #1e293b;
+    --color-neutral-content: #f8fafc;
+    --color-base-100: #ffffff;
+    --color-base-200: #f1f5f9;
+    --color-base-300: #cbd5e1;
+    --color-base-content: #0f172a;
+    --radius-selector: 0.625rem;
+    --radius-field: 0.625rem;
+    --radius-box: 1rem;
+    --border: 1px;
+}
+
+@plugin "daisyui/theme" {
+    name: "sittax-dark";
+    default: false;
+    prefersdark: true;
+    color-scheme: dark;
+
+    --color-primary: #f26b37;
+    --color-primary-content: #ffffff;
+    --color-secondary: #94a3b8;
+    --color-secondary-content: #0f172a;
+    --color-accent: #fdba74;
+    --color-accent-content: #0f172a;
+    --color-neutral: #e2e8f0;
+    --color-neutral-content: #0f172a;
+    --color-base-100: #1e293b;
+    --color-base-200: #0f172a;
+    --color-base-300: #334155;
+    --color-base-content: #f1f5f9;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    min-height: 100%;
+}
+
+/* Fundo sutil do app logado */
+.desk-app {
+    background: radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in oklab, #f26b37 12%, transparent), transparent),
+    var(--color-base-200);
+}
+
+[data-theme="sittax-dark"] .desk-app {
+    background: radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in oklab, #f26b37 8%, transparent), transparent),
+    var(--color-base-200);
+}
+
+/* Painel lateral do login */
+.login-brand-panel {
+    background: linear-gradient(145deg, #e85a2a 0%, #f26b37 38%, #c94e28 100%);
+}
+
+.login-brand-pattern {
+    background-image: radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 40%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Editor rich text */
+.tiptap-editor {
+    width: 100%;
+}
+
+.tiptap-editor p {
+    margin: 0.4rem 0;
+    line-height: 1.6;
+}
+
+.tiptap-editor h2 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin: 0.75rem 0 0.35rem;
+}
+
+.tiptap-editor h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0.5rem 0 0.25rem;
+}
+
+.tiptap-editor ul,
+.tiptap-editor ol {
+    padding-left: 1.35rem;
+    margin: 0.4rem 0;
+}
+
+.tiptap-editor img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    margin: 0.75rem 0;
+    border: 1px solid color-mix(in oklab, var(--color-base-300) 80%, transparent);
+}
+
+.tiptap-editor a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.ProseMirror-focused {
+    outline: none;
+}
+
+.tiptap-editor p.is-editor-empty:first-child::before {
+    color: color-mix(in oklab, var(--color-base-content) 40%, transparent);
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    pointer-events: none;
 }

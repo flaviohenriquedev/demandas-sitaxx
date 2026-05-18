@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sittax Desk
 
-## Getting Started
+Painel web para abertura de chamados no Azure Boards, substituindo o formulário nativo do n8n. O frontend autentica usuários em `admin_users` (PostgreSQL) e envia o **JSON Patch** no mesmo formato do workflow existente.
 
-First, run the development server:
+## Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Next.js 16 + TypeScript
+- NextAuth (JWT com refresh de access token)
+- PostgreSQL (`pg`)
+- DaisyUI 5 + Tailwind CSS 4
+- TipTap (editor rich text com colar imagem em base64)
+
+## Configuração
+
+1. Copie `.env.example` para `.env.local` e preencha:
+
+```env
+DB_HOST=10.0.0.88
+DB_PORT=5432
+DB_NAME=sittax
+DB_USER=sittax
+DB_PASSWORD=sua_senha
+
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=string-aleatoria-com-pelo-menos-32-caracteres
+
+N8N_WEBHOOK_URL=https://n8n.sittax.com.br/webhook/demandas-sittax
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Instale dependências e rode:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Acesse `http://localhost:3000` — login com usuário ativo em `admin_users`.
 
-## Learn More
+## Fluxo
 
-To learn more about Next.js, take a look at the following resources:
+1. Login via credenciais (`email` + `password` bcrypt `$2a$`).
+2. Formulário monta o payload e chama `POST /api/tickets`.
+3. A API envia o JSON do formulário ao webhook configurado (você monta o Patch no n8n).
+4. A resposta do Azure/n8n é exibida (ID do work item, link quando disponível).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Ajustes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Opções de departamento, unidade, ferramentas e impacto: `lib/constants/form-options.ts`
+- Corpo do webhook: `lib/tickets/build-webhook-payload.ts` e tipo `TicketWebhookPayload`
